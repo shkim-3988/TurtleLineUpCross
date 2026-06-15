@@ -1,0 +1,7 @@
+*.json
+*.csv
+*.tmp
+__pycache__/
+.vscode/
+.idea/
+*.log
