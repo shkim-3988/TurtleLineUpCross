@@ -46,7 +46,11 @@ def write_prevday_csv(data, csv_path, json_path):
 
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["기준일자", "전일일자", "종목코드", "종목명", "전일고가", "전일저가", "전일종가", "기준가격"])
+        writer.writerow([
+            "기준일자", "전일일자", "종목코드", "종목명", 
+            "전일고가", "전일저가", "전일종가", "기준가격",
+            "전일거래량", "전일거래대금", "전체주식수", "시가총액"
+        ])
 
         for code in sorted(prev_day):
             row = select_prevday_row(code, data, source_date)
@@ -62,6 +66,10 @@ def write_prevday_csv(data, csv_path, json_path):
                 row.get("low", ""),
                 row.get("close", ""),
                 row_baseline,
+                row.get("volume", 0),
+                row.get("amount", 0),
+                row.get("shares", 0),
+                row.get("market_cap", 0),
             ])
 
 
